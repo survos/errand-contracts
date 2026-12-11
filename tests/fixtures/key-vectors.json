@@ -1,0 +1,44 @@
+{
+    "type": "errand.asr.transcribe",
+    "version": 1,
+    "cases": [
+        {
+            "name": "default params, hashed input",
+            "input": {
+                "url": "https://archive.org/download/x/x.mp3",
+                "hash": "sha1:6C27490E3B8E00D93C1FB2688A2D268218F1A7A8"
+            },
+            "params": {
+                "model": "whisper-1",
+                "timestamp_granularities": [
+                    "segment",
+                    "word"
+                ],
+                "piece_seconds": 600,
+                "overlap_seconds": 3,
+                "stitcher": 1
+            },
+            "canonical": "{\"inputs\":[\"sha1:6c27490e3b8e00d93c1fb2688a2d268218f1a7a8\"],\"params\":{\"model\":\"whisper-1\",\"overlap_seconds\":3,\"piece_seconds\":600,\"stitcher\":1,\"timestamp_granularities\":[\"segment\",\"word\"]},\"type\":\"errand.asr.transcribe\",\"version\":1}",
+            "key": "a93ff0a6d5facaab165ae44044d1855d67bc7bdd9df328909d111eebbc72921c"
+        },
+        {
+            "name": "language set, url-only input",
+            "input": {
+                "url": "https://example.org/a b/ü.m4a"
+            },
+            "params": {
+                "model": "whisper-1",
+                "language": "es",
+                "timestamp_granularities": [
+                    "segment",
+                    "word"
+                ],
+                "piece_seconds": 300,
+                "overlap_seconds": 5,
+                "stitcher": 1
+            },
+            "canonical": "{\"inputs\":[\"url:https://example.org/a b/ü.m4a\"],\"params\":{\"language\":\"es\",\"model\":\"whisper-1\",\"overlap_seconds\":5,\"piece_seconds\":300,\"stitcher\":1,\"timestamp_granularities\":[\"segment\",\"word\"]},\"type\":\"errand.asr.transcribe\",\"version\":1}",
+            "key": "65612ec69e7113dafa2ee8fbb346672e0ec34603abe28c86e2c16541881d6122"
+        }
+    ]
+}

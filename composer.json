@@ -1,0 +1,26 @@
+{
+    "name": "survos/errand-contracts",
+    "description": "Versioned wire contract for errands: bulk tasks that apps send to shared capability queues (tasks.asr, tasks.tts.*, tasks.ocr, ...) and the replies edge workers send back. Plain JSON, no PHP classes on the wire; JSON Schema and Pydantic models are generated from the DTOs.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["messenger", "queue", "contract", "json-schema", "edge-worker"],
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Survos\\ErrandContracts\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Survos\\ErrandContracts\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --bootstrap tests/bootstrap.php tests"
+    }
+}

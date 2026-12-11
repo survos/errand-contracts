@@ -1,0 +1,403 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://survos.com/schema/errand-contracts.json",
+    "title": "Errand messages (survos/errand-contracts)",
+    "oneOf": [
+        {
+            "$ref": "#/$defs/TranscribeAudio"
+        },
+        {
+            "$ref": "#/$defs/Reply"
+        }
+    ],
+    "$defs": {
+        "ErrandError": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "$ref": "#/$defs/ErrorCode"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "retryable": {
+                    "type": "boolean",
+                    "default": false
+                }
+            },
+            "required": [
+                "code",
+                "message"
+            ]
+        },
+        "ErrorCode": {
+            "type": "string",
+            "enum": [
+                "input_unreachable",
+                "input_unreadable",
+                "too_long",
+                "engine_error",
+                "geometry_mismatch",
+                "deadline_passed",
+                "unsupported",
+                "internal"
+            ]
+        },
+        "Group": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "index": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                }
+            },
+            "required": [
+                "id"
+            ]
+        },
+        "InputRef": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string"
+                },
+                "hash": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "bytes": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "mime": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                }
+            },
+            "required": [
+                "url"
+            ]
+        },
+        "OutputRef": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string"
+                },
+                "hash": {
+                    "type": "string"
+                },
+                "bytes": {
+                    "type": "integer"
+                },
+                "mime": {
+                    "type": "string"
+                },
+                "encoding": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                }
+            },
+            "required": [
+                "url",
+                "hash",
+                "bytes",
+                "mime"
+            ]
+        },
+        "Priority": {
+            "type": "string",
+            "enum": [
+                "bulk",
+                "normal",
+                "high"
+            ]
+        },
+        "Reply": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "errand.reply"
+                },
+                "schema_version": {
+                    "const": 1
+                },
+                "key": {
+                    "type": "string"
+                },
+                "errand": {
+                    "type": "string"
+                },
+                "status": {
+                    "$ref": "#/$defs/Status"
+                },
+                "output": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/OutputRef"
+                    },
+                    "default": []
+                },
+                "receipt": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "provenance": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "default": []
+                },
+                "metrics": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "number"
+                    },
+                    "default": []
+                },
+                "input_hash": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "cached": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "ref": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "group": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Group"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "reason": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "error": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ErrandError"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                }
+            },
+            "required": [
+                "type",
+                "schema_version",
+                "key",
+                "errand",
+                "status"
+            ]
+        },
+        "Status": {
+            "type": "string",
+            "enum": [
+                "succeeded",
+                "skipped",
+                "failed"
+            ]
+        },
+        "TranscribeAudio": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "const": "errand.asr.transcribe"
+                },
+                "schema_version": {
+                    "const": 1
+                },
+                "key": {
+                    "type": "string"
+                },
+                "input": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/InputRef"
+                    }
+                },
+                "params": {
+                    "$ref": "#/$defs/TranscribeParams"
+                },
+                "reply_to": {
+                    "type": "string"
+                },
+                "client": {
+                    "type": "string"
+                },
+                "ref": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "group": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Group"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "priority": {
+                    "$ref": "#/$defs/Priority",
+                    "default": "bulk"
+                },
+                "force": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "not_after": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                }
+            },
+            "required": [
+                "type",
+                "schema_version",
+                "key",
+                "input",
+                "params",
+                "reply_to",
+                "client"
+            ]
+        },
+        "TranscribeParams": {
+            "type": "object",
+            "properties": {
+                "model": {
+                    "type": "string",
+                    "default": "whisper-1"
+                },
+                "language": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null
+                },
+                "timestamp_granularities": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [
+                        "segment",
+                        "word"
+                    ]
+                },
+                "piece_seconds": {
+                    "type": "integer",
+                    "default": 600
+                },
+                "overlap_seconds": {
+                    "type": "integer",
+                    "default": 3
+                },
+                "stitcher": {
+                    "type": "integer",
+                    "default": 1
+                }
+            },
+            "required": []
+        }
+    }
+}

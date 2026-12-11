@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Regenerates schema/errand-contracts.schema.json and python/errand_contracts.py from the DTOs.
+// Run after changing a shape (and bumping its version); ContractTest fails until you do.
+
+require __DIR__.'/../tests/bootstrap.php';
+
+use Survos\ErrandContracts\Wire\ContractExporter;
+
+$root = dirname(__DIR__);
+$exporter = new ContractExporter();
+file_put_contents($root.'/schema/errand-contracts.schema.json', json_encode($exporter->jsonSchema(), \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_THROW_ON_ERROR)."\n");
+file_put_contents($root.'/python/errand_contracts.py', $exporter->python());
+echo "wrote schema/errand-contracts.schema.json and python/errand_contracts.py\n";
